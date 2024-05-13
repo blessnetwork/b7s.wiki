@@ -17,7 +17,7 @@ Running the b7s Docker Image
 
 First, you need to pull the latest version of the b7s Docker image from the public registry. Open your terminal and run the following command:
 
-    docker pull ghcr.io/blocklessnetwork/b7s:v0.0.25
+    docker pull ghcr.io/blocklessnetwork/b7s:v0.6.0
 
 ### Step 2: Run the Worker Node
 
