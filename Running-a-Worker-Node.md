@@ -1,6 +1,3 @@
-Getting Started with b7s Worker Node
-====================================
-
 Prerequisites
 -------------
 
@@ -28,11 +25,11 @@ First, you need to pull the latest version of the b7s Docker image from the publ
 
 ### Step 2: Run the Worker Node
 
-#### Worker Node Configuration
+#### Worker Node Configuration with AWS Backup
 
-To run the node as a worker, you need to configure the Docker container with the correct environment variables and port mappings. Use the following command, replacing the placeholders with your actual values:
+To run the node as a worker using AWS for backups, configure the Docker container with the environment variables for AWS and port mappings. Use the following command, replacing the placeholders with your actual values:
 
-    docker run -d --name b7s-worker \
+    docker run -d --name b7s-worker-aws \
       -e AWS_ACCESS_KEY_ID=<YOUR_AWS_ACCESS_KEY_ID> \
       -e AWS_SECRET_ACCESS_KEY=<YOUR_AWS_SECRET_ACCESS_KEY> \
       -e KEY_PATH=<YOUR_S3_KEY_PATH> \
@@ -43,12 +40,24 @@ To run the node as a worker, you need to configure the Docker container with the
       -p 9527:9527 \
       ghcr.io/blocklessnetwork/b7s:v0.0.25
 
+#### Worker Node Configuration with Local Key Path Mount
+
+To run the node as a worker using a local or Docker-managed mount for key storage, omit the AWS environment variables and map the key storage directory directly. Use the following command, replacing the placeholders with your actual paths:
+
+    docker run -d --name b7s-worker-local \
+      -e NODE_ROLE=worker \
+      -e P2P_PORT=9527 \
+      -v /path/to/your/local/keys:/keys \
+      -v /var/tmp/b7s/db:/var/tmp/b7s/db \
+      -p 9527:9527 \
+      ghcr.io/blocklessnetwork/b7s:v0.0.25
+
 Additional Configuration
 ------------------------
 
 ### Volume Configuration
 
-The command includes a volume mapping (`-v /var/tmp/b7s/db:/var/tmp/b7s/db`) that maps a directory on your host machine to the Docker container. This is used to persist the database data used by your b7s node. Ensure the directory exists on your host or Docker will create one for you, which might not have the desired permissions.
+The command includes volume mappings that map directories on your host machine to the Docker container. These mappings are used to persist the database data and, optionally, key storage used by your b7s node. Ensure the directories exist on your host or Docker will create them for you, which might not have the desired permissions.
 
 ### Network Configuration
 
@@ -59,6 +68,8 @@ Monitoring and Logs
 
 To monitor the logs of your b7s worker node, use the Docker logs command:
 
-    docker logs -f b7s-worker
+    docker logs -f b7s-worker-aws
 
-This command will follow the log output in the terminal, allowing you to monitor the operational status of your worker node in real-time.
+    docker logs -f b7s-worker-local
+
+These commands will follow the log output in the terminal, allowing you to monitor the operational status of your worker node in real-time.
