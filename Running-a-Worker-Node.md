@@ -1,0 +1,57 @@
+Getting Started with b7s Worker Node
+====================================
+
+Prerequisites
+-------------
+
+Before you begin, ensure you have the following prerequisites:
+
+*   A machine with Docker installed and running.
+*   Valid `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` for an S3-compatible storage provider. These credentials are necessary for backing up your node's keys and configuration to S3-compatible storage.
+*   A specified `KEY_PATH` and `KEY_PASSWORD` for accessing your S3 storage. These credentials will be used to access the backed-up data.
+
+Running the b7s Docker Image
+----------------------------
+
+### Step 1: Pull the Docker Image
+
+First, you need to pull the latest version of the b7s Docker image from the public registry. Open your terminal and run the following command:
+
+    docker pull ghcr.io/blocklessnetwork/b7s:v0.0.25
+
+### Step 2: Run the Worker Node
+
+#### Worker Node Configuration
+
+To run the node as a worker, you need to configure the Docker container with the correct environment variables and port mappings. Use the following command, replacing the placeholders with your actual values:
+
+    docker run -d --name b7s-worker \
+      -e AWS_ACCESS_KEY_ID=<YOUR_AWS_ACCESS_KEY_ID> \
+      -e AWS_SECRET_ACCESS_KEY=<YOUR_AWS_SECRET_ACCESS_KEY> \
+      -e KEY_PATH=<YOUR_S3_KEY_PATH> \
+      -e KEY_PASSWORD=<YOUR_S3_KEY_PASSWORD> \
+      -e NODE_ROLE=worker \
+      -e P2P_PORT=9527 \
+      -v /var/tmp/b7s/db:/var/tmp/b7s/db \
+      -p 9527:9527 \
+      ghcr.io/blocklessnetwork/b7s:v0.0.25
+
+Additional Configuration
+------------------------
+
+### Volume Configuration
+
+The command includes a volume mapping (`-v /var/tmp/b7s/db:/var/tmp/b7s/db`) that maps a directory on your host machine to the Docker container. This is used to persist the database data used by your b7s node. Ensure the directory exists on your host or Docker will create one for you, which might not have the desired permissions.
+
+### Network Configuration
+
+The port 9527 is mapped from the host to the container (`-p 9527:9527`). This is the peer-to-peer (P2P) communication port. Ensure that this port is open in your firewall settings to allow incoming and outgoing connections to and from other nodes.
+
+Monitoring and Logs
+-------------------
+
+To monitor the logs of your b7s worker node, use the Docker logs command:
+
+    docker logs -f b7s-worker
+
+This command will follow the log output in the terminal, allowing you to monitor the operational status of your worker node in real-time.
