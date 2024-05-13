@@ -7,8 +7,15 @@ Prerequisites
 Before you begin, ensure you have the following prerequisites:
 
 *   A machine with Docker installed and running.
-*   Valid `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` for an S3-compatible storage provider. These credentials are necessary for backing up your node's keys and configuration to S3-compatible storage.
-*   A specified `KEY_PATH` and `KEY_PASSWORD` for accessing your S3 storage. These credentials will be used to access the backed-up data.
+*   **Optional:** Valid `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` for an S3-compatible storage provider if you choose to back up your node's keys and configuration to S3-compatible storage.
+*   A specified `KEY_PATH` and `KEY_PASSWORD` for accessing your backup data, if using S3-compatible storage.
+
+### Alternative Backup Options
+
+If you are not using S3-compatible storage, you can back up your data using Kubernetes or a Docker-managed persistent disk. Here are some general steps to consider:
+
+*   **Kubernetes:** Utilize persistent volumes in your pod specifications to ensure data persists across pod restarts and deployments. Consider using StatefulSets for applications that require stable, unique network identifiers.
+*   **Docker:** Configure volume mappings in your Docker commands to link container storage to a persistent disk on the host system. Ensure the host's disk is backed up regularly using your preferred system backup tools.
 
 Running the b7s Docker Image
 ----------------------------
@@ -17,7 +24,7 @@ Running the b7s Docker Image
 
 First, you need to pull the latest version of the b7s Docker image from the public registry. Open your terminal and run the following command:
 
-    docker pull ghcr.io/blocklessnetwork/b7s:v0.6.0
+    docker pull ghcr.io/blocklessnetwork/b7s:v0.0.25
 
 ### Step 2: Run the Worker Node
 
