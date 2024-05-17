@@ -37,29 +37,32 @@ To run the node as a worker using AWS for backups, configure the Docker containe
 * `KEY_PATH` this is the Bucket Path typically just the bucket name
 * `KEY_PASSWORD` this is a chosen passsword used for PGP/GPG encryption of the node identity information before storing in S3, make a back up this, it is used to restore the identity if the container is stopped.
 
-
->    docker run --platform=linux/amd64 -d \
-     -e NODE_ROLE=worker \
-     -e AWS_ACCESS_KEY_ID=${YOUR KEY} \
-     -e AWS_SECRET_ACCESS_KEY=${YOUR SECRET} \
-     -e KEY_PATH=${YOUR BUCKET PATH} \
-     -e KEY_PASSWORD=${YOUR BACKUP PASSWORD} \
-     -e S3_HOST=https://s3.us-west-1.amazonaws.com \
-     -e BOOT_NODES=/ip4/146.190.197.136/tcp/31775/p2p/12D3KooWMUFNmnPBEZY5y7qqB8F6eVEzfPXG7KAd1v1FV1Q44A6d \
-      ghcr.io/blocklessnetwork/b7s:v0.6.2
+```bash
+docker run --platform=linux/amd64 -d \
+-e NODE_ROLE=worker \
+-e AWS_ACCESS_KEY_ID=${YOUR KEY} \
+-e AWS_SECRET_ACCESS_KEY=${YOUR SECRET} \
+-e KEY_PATH=${YOUR BUCKET PATH} \
+-e KEY_PASSWORD=${YOUR BACKUP PASSWORD} \
+-e S3_HOST=https://s3.us-west-1.amazonaws.com \
+-e BOOT_NODES=/ip4/146.190.197.136/tcp/31775/p2p/12D3KooWMUFNmnPBEZY5y7qqB8F6eVEzfPXG7KAd1v1FV1Q44A6d \
+ghcr.io/blocklessnetwork/b7s:v0.6.2
+```
 
 #### Worker Node Configuration with Local Key Path Mount
 
 To run the node as a worker using a local or Docker-managed mount for key storage, omit the AWS environment variables and map the key storage directory directly. Use the following command, replacing the placeholders with your actual paths:
 
->    docker run --platform=linux/amd64 -d \
-     -e NODE_ROLE=worker \
-     -e S3_HOST=https://s3.us-west-1.amazonaws.com \
-     -e BOOT_NODES=/ip4/146.190.197.136/tcp/31775/p2p/12D3KooWMUFNmnPBEZY5y7qqB8F6eVEzfPXG7KAd1v1FV1Q44A6d \
-     -v /path/to/your/local/keys:/app/keys \
-     -v /path/to/your/local/db_path:/app/db \
-     -p 9527:9527 \
-     ghcr.io/blocklessnetwork/b7s:v0.6.2
+```
+docker run --platform=linux/amd64 -d \
+-e NODE_ROLE=worker \
+-e S3_HOST=https://s3.us-west-1.amazonaws.com \
+-e BOOT_NODES=/ip4/146.190.197.136/tcp/31775/p2p/12D3KooWMUFNmnPBEZY5y7qqB8F6eVEzfPXG7KAd1v1FV1Q44A6d \
+-v /path/to/your/local/keys:/app/keys \
+-v /path/to/your/local/db_path:/app/db \
+-p 9527:9527 \
+ghcr.io/blocklessnetwork/b7s:v0.6.2
+```
 
 Additional Configuration
 ------------------------
