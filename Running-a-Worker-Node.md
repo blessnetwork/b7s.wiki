@@ -1,3 +1,10 @@
+Current Boot Nodes
+------------------
+
+The following nodes are used to boot into the network
+
+`/ip4/146.190.197.136/tcp/31775/p2p/12D3KooWMUFNmnPBEZY5y7qqB8F6eVEzfPXG7KAd1v1FV1Q44A6d`
+
 Prerequisites
 -------------
 
@@ -29,13 +36,20 @@ First, you need to pull the latest version of the b7s Docker image from the publ
 
 To run the node as a worker using AWS for backups, configure the Docker container with the environment variables for AWS and port mappings. Use the following command, replacing the placeholders with your actual values:
 
-    docker run -d --name b7s-worker-aws \
+* `AWS_ACCESS_KEY_ID` this is the KEY You need for an S3 Bucket
+* `AWS_SECRET_ACCESS_KEY` this is the secret generated for the S3 Access Key
+* `KEY_PATH` this is the Bucket Path typically just the bucket name
+* `KEY_PASSWORD` this is a chosen passsword used for PGP/GPG encryption of the node identity information before storing in S3, make a back up this, it is used to restore the identity if the container is stopped.
+
+
+>    docker run -d --name b7s-worker-aws \
       -e AWS_ACCESS_KEY_ID=<YOUR_AWS_ACCESS_KEY_ID> \
       -e AWS_SECRET_ACCESS_KEY=<YOUR_AWS_SECRET_ACCESS_KEY> \
       -e KEY_PATH=<YOUR_S3_KEY_PATH> \
       -e KEY_PASSWORD=<YOUR_S3_KEY_PASSWORD> \
       -e NODE_ROLE=worker \
       -e P2P_PORT=9527 \
+      -e BOOT_NODES=/ip4/146.190.197.136/tcp/31775/p2p/12D3KooWMUFNmnPBEZY5y7qqB8F6eVEzfPXG7KAd1v1FV1Q44A6d
       -v /var/tmp/b7s/db:/var/tmp/b7s/db \
       -p 9527:9527 \
       ghcr.io/blocklessnetwork/b7s:v0.0.25
