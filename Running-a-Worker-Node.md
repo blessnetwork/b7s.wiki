@@ -58,11 +58,11 @@ To run the node as a worker using AWS for backups, configure the Docker containe
 
 To run the node as a worker using a local or Docker-managed mount for key storage, omit the AWS environment variables and map the key storage directory directly. Use the following command, replacing the placeholders with your actual paths:
 
-    docker run -d --name b7s-worker-local \
+>    docker run -d --name b7s-worker-local \
       -e NODE_ROLE=worker \
       -e P2P_PORT=9527 \
-      -v /path/to/your/local/keys:/keys \
-      -v /var/tmp/b7s/db:/var/tmp/b7s/db \
+      -v /path/to/your/local/keys:/app/keys \
+      -v /path/to/your/local/db_path:/app/db \
       -p 9527:9527 \
       ghcr.io/blocklessnetwork/b7s:v0.0.25
 
