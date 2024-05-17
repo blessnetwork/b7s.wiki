@@ -24,13 +24,9 @@ If you are not using S3-compatible storage, you can back up your data using Kube
 Running the b7s Docker Image
 ----------------------------
 
-### Step 1: Pull the Docker Image
+### Run the Worker Node
 
-First, you need to pull the latest version of the b7s Docker image from the public registry. Open your terminal and run the following command:
-
-    docker pull ghcr.io/blocklessnetwork/b7s:v0.0.25
-
-### Step 2: Run the Worker Node
+While b7s is multi-platform, we currently offer x86_64 enabled docker images, arm64 images are on the way.
 
 #### Worker Node Configuration with AWS Backup
 
@@ -42,29 +38,28 @@ To run the node as a worker using AWS for backups, configure the Docker containe
 * `KEY_PASSWORD` this is a chosen passsword used for PGP/GPG encryption of the node identity information before storing in S3, make a back up this, it is used to restore the identity if the container is stopped.
 
 
->    docker run -d --name b7s-worker-aws \
-      -e AWS_ACCESS_KEY_ID=<YOUR_AWS_ACCESS_KEY_ID> \
-      -e AWS_SECRET_ACCESS_KEY=<YOUR_AWS_SECRET_ACCESS_KEY> \
-      -e KEY_PATH=<YOUR_S3_KEY_PATH> \
-      -e KEY_PASSWORD=<YOUR_S3_KEY_PASSWORD> \
-      -e NODE_ROLE=worker \
-      -e P2P_PORT=9527 \
-      -e BOOT_NODES=/ip4/146.190.197.136/tcp/31775/p2p/12D3KooWMUFNmnPBEZY5y7qqB8F6eVEzfPXG7KAd1v1FV1Q44A6d
-      -v /var/tmp/b7s/db:/var/tmp/b7s/db \
-      -p 9527:9527 \
+>    docker run --platform=linux/amd64 -d \
+     -e NODE_ROLE=worker \
+     -e AWS_ACCESS_KEY_ID=${YOUR KEY} \
+     -e AWS_SECRET_ACCESS_KEY=${YOUR SECRET} \
+     -e KEY_PATH=${YOUR BUCKET PATH} \
+     -e KEY_PASSWORD=${YOUR BACKUP PASSWORD} \
+     -e S3_HOST=https://s3.us-west-1.amazonaws.com \
+     -e BOOT_NODES=/ip4/146.190.197.136/tcp/31775/p2p/12D3KooWMUFNmnPBEZY5y7qqB8F6eVEzfPXG7KAd1v1FV1Q44A6d \
       ghcr.io/blocklessnetwork/b7s:v0.6.2
 
 #### Worker Node Configuration with Local Key Path Mount
 
 To run the node as a worker using a local or Docker-managed mount for key storage, omit the AWS environment variables and map the key storage directory directly. Use the following command, replacing the placeholders with your actual paths:
 
->    docker run -d --name b7s-worker-local \
-      -e NODE_ROLE=worker \
-      -e P2P_PORT=9527 \
-      -v /path/to/your/local/keys:/app/keys \
-      -v /path/to/your/local/db_path:/app/db \
-      -p 9527:9527 \
-      ghcr.io/blocklessnetwork/b7s:v0.6.2
+>    docker run --platform=linux/amd64 -d \
+     -e NODE_ROLE=worker \
+     -e S3_HOST=https://s3.us-west-1.amazonaws.com \
+     -e BOOT_NODES=/ip4/146.190.197.136/tcp/31775/p2p/12D3KooWMUFNmnPBEZY5y7qqB8F6eVEzfPXG7KAd1v1FV1Q44A6d \
+     -v /path/to/your/local/keys:/app/keys \
+     -v /path/to/your/local/db_path:/app/db \
+     -p 9527:9527 \
+     ghcr.io/blocklessnetwork/b7s:v0.6.2
 
 Additional Configuration
 ------------------------
