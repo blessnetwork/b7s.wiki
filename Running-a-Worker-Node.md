@@ -52,7 +52,7 @@ To run the node as a worker using AWS for backups, configure the Docker containe
       -e BOOT_NODES=/ip4/146.190.197.136/tcp/31775/p2p/12D3KooWMUFNmnPBEZY5y7qqB8F6eVEzfPXG7KAd1v1FV1Q44A6d
       -v /var/tmp/b7s/db:/var/tmp/b7s/db \
       -p 9527:9527 \
-      ghcr.io/blocklessnetwork/b7s:v0.0.25
+      ghcr.io/blocklessnetwork/b7s:v0.6.2
 
 #### Worker Node Configuration with Local Key Path Mount
 
@@ -64,7 +64,7 @@ To run the node as a worker using a local or Docker-managed mount for key storag
       -v /path/to/your/local/keys:/app/keys \
       -v /path/to/your/local/db_path:/app/db \
       -p 9527:9527 \
-      ghcr.io/blocklessnetwork/b7s:v0.0.25
+      ghcr.io/blocklessnetwork/b7s:v0.6.2
 
 Additional Configuration
 ------------------------
