@@ -4,6 +4,7 @@ Current Boot Nodes
 The following nodes are used to boot into the network
 
 `/ip4/146.190.197.136/tcp/31775/p2p/12D3KooWMUFNmnPBEZY5y7qqB8F6eVEzfPXG7KAd1v1FV1Q44A6d`
+`/ip4/45.55.105.187/tcp/30564/p2p/12D3KooWBdtoqvutid87i2FcbYAe8GgiwQorz5U5o6tmGGEEU9QR`
 
 Prerequisites
 -------------
