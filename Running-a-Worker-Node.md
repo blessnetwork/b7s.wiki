@@ -46,7 +46,7 @@ docker run --platform=linux/amd64 -d \
 -e KEY_PATH=${YOUR BUCKET PATH} \
 -e KEY_PASSWORD=${YOUR BACKUP PASSWORD} \
 -e S3_HOST=https://s3.us-west-1.amazonaws.com \
--e BOOT_NODES=/ip4/146.190.197.136/tcp/31775/p2p/12D3KooWMUFNmnPBEZY5y7qqB8F6eVEzfPXG7KAd1v1FV1Q44A6d \
+-e BOOT_NODES=/ip4/146.190.197.136/tcp/31775/p2p/12D3KooWMUFNmnPBEZY5y7qqB8F6eVEzfPXG7KAd1v1FV1Q44A6d,/ip4/45.55.105.187/tcp/30564/p2p/12D3KooWBdtoqvutid87i2FcbYAe8GgiwQorz5U5o6tmGGEEU9QR \
 ghcr.io/blocklessnetwork/b7s:v0.6.2
 ```
 
@@ -58,7 +58,7 @@ To run the node as a worker using a local or Docker-managed mount for key storag
 docker run --platform=linux/amd64 -d \
 -e NODE_ROLE=worker \
 -e S3_HOST=https://s3.us-west-1.amazonaws.com \
--e BOOT_NODES=/ip4/146.190.197.136/tcp/31775/p2p/12D3KooWMUFNmnPBEZY5y7qqB8F6eVEzfPXG7KAd1v1FV1Q44A6d \
+-e BOOT_NODES=/ip4/146.190.197.136/tcp/31775/p2p/12D3KooWMUFNmnPBEZY5y7qqB8F6eVEzfPXG7KAd1v1FV1Q44A6d,/ip4/45.55.105.187/tcp/30564/p2p/12D3KooWBdtoqvutid87i2FcbYAe8GgiwQorz5U5o6tmGGEEU9QR \
 -v /path/to/your/local/keys:/app/keys \
 -v /path/to/your/local/db_path:/app/db \
 -p 9527:9527 \
