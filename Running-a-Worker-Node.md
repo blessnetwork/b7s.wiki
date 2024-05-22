@@ -36,7 +36,7 @@ To run the node as a worker using AWS for backups, configure the Docker containe
 * `AWS_ACCESS_KEY_ID` this is the KEY You need for an S3 Bucket
 * `AWS_SECRET_ACCESS_KEY` this is the secret generated for the S3 Access Key
 * `KEY_PATH` this is the Bucket Path typically just the bucket name
-* `KEY_PASSWORD` this is a chosen passsword used for PGP/GPG encryption of the node identity information before storing in S3, make a back up this, it is used to restore the identity if the container is stopped.
+* `KEY_PASSWORD` this is a chosen password used for PGP/GPG encryption of the node identity information before storing in S3, make a backup this, it is used to restore the identity if the container is stopped.
 
 ```bash
 docker run --platform=linux/amd64 -d \
